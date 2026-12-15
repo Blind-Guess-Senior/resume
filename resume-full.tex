@@ -31,7 +31,13 @@
             BoldItalicFont={Fira Sans Italic}]
             {Fira Sans Light}
   % \setmonofont{Latin Modern Mono}
-  \setmonofont{Monaspace Neon}
+  \setmonofont[
+    Path = fonts/,
+    UprightFont = MonaspaceNeon-Regular.otf,
+    BoldFont = MonaspaceNeon-Bold.otf,
+    ItalicFont = MonaspaceNeon-Italic.otf,
+    BoldItalicFont = MonaspaceNeon-BoldItalic.otf
+  ]{MonaspaceNeon-Regular.otf}
   \setmathfont{Latin Modern Math}
 
   % you may also consider Fira Sans Light for a extra modern look
@@ -47,10 +53,18 @@
 
 % document language
 \usepackage[UTF8,scheme=plain]{ctex}  % FIXME: using spanish breaks moderncv
-\setCJKmainfont{SimHei}
-\setCJKsansfont{SimHei}
-% \setCJKmainfont{Noto Sans CJK SC}
-% \setCJKsansfont{Noto Sans CJK SC}
+\setCJKmainfont[
+  Path = fonts/,
+  UprightFont = NotoSansCJKsc-Regular.otf,
+  BoldFont = NotoSansCJKsc-Bold.otf,
+  AutoFakeSlant = 0.15
+]{NotoSansCJKsc-Regular.otf}
+\setCJKsansfont[
+  Path = fonts/,
+  UprightFont = NotoSansCJKsc-Regular.otf,
+  BoldFont = NotoSansCJKsc-Bold.otf,
+  AutoFakeSlant = 0.15
+]{NotoSansCJKsc-Regular.otf}
 
 \usepackage{setspace}
 \usepackage{needspace}
@@ -154,10 +168,12 @@
 }
 
 \needspace{4\baselineskip}
-\cventry{2026.02 -- 至今}{\textcolor[RGB]{128,128,128}{轻量 Unity 工具库}}{Artifact Unity Utils \textmd{\textsc{| 个人项目}}}{C\#, .NET, Unity}{}{
+\cventry{2026.02 -- 至今}{\textcolor[RGB]{128,128,128}{Unity 通用基础设施与编辑器工具库}}{Artifact Unity Utils \textmd{\textsc{| 个人项目}}}{C\#, .NET, Unity}{}{
   \vspace{0.2em}
   \begin{itemize}
-    \item 基于 C\# 和 .NET 实现事件总线、依赖注入、有限状态机等通用架构与四叉树等数据结构
+    \item 实现启动期反射注册的多通道强类型事件总线、线程安全事件缓冲队列与分桶定时队列，支持快照安全派发及帧/时间多时钟源可取消延迟调度，通过 Expression Tree 动态编译缓存泛型派发委托，消除高频反射开销
+    \item 实现基于特性反射缓存的服务定位与依赖注入框架、ScriptableObject 泛型资产注册表，配套开发编译宏特性开关与资产库自动扫描同步等 Unity Editor 工具，支持编译期按需裁剪模块并降低人工维护成本
+    \item 实现泛型四叉树，降低动态物体跨边界时的频繁分裂迁移开销，支持 O(1) 节点定位移除与大范围 2D 空间快速检索
   \end{itemize}
 }
 \vspace{0.4em}
