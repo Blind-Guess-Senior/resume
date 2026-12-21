@@ -13,7 +13,7 @@
     linkcolor=[RGB]{9,105,218}
 }
 
-\usepackage[hmargin=0.48in,top=14pt,bottom=14pt]{geometry}
+\usepackage[hmargin=0.42in,top=8pt,bottom=8pt]{geometry}
 
 % Cross-platform font loading (bundled Noto Sans CJK SC & Monaspace Neon in fonts/)
 \ifxetexorluatex
@@ -57,17 +57,19 @@
 
 \usepackage{setspace}
 \usepackage{needspace}
-\linespread{1.12}
+\usepackage{enumitem}
+\setlist[itemize]{nosep}
+\linespread{1.0}
 
 % Compact headings and spacing
 \renewcommand*{\namefont}{\fontsize{19}{21}\selectfont\bfseries\upshape}
-\renewcommand*{\sectionfont}{\fontsize{12.5}{14}\selectfont\bfseries\upshape}
+\renewcommand*{\sectionfont}{\fontsize{11.5}{12.5}\selectfont\bfseries\upshape}
 
-\patchcmd{\makecvhead}{\vspace{2.5em}}{\vspace{0.6em}}
+\patchcmd{\makecvhead}{\vspace{2.5em}}{\vspace{0.3em}}
   {}{\PackageError{cv-layout}{Could not adjust title spacing}{}}
-\ExpandArgs{c}\patchcmd{section code}{\addvspace{2.5ex}}{\addvspace{1.4ex}}
+\ExpandArgs{c}\patchcmd{section code}{\addvspace{2.5ex}}{\addvspace{0.8ex}}
   {}{\PackageError{cv-layout}{Could not adjust section spacing before}{}}
-\ExpandArgs{c}\patchcmd{section code}{\addvspace{1ex}}{\addvspace{0.45ex}}
+\ExpandArgs{c}\patchcmd{section code}{\addvspace{1ex}}{\addvspace{0.2ex}}
   {}{\PackageError{cv-layout}{Could not adjust section spacing after}{}}
 
 % Reusable semantic helpers
@@ -78,6 +80,6 @@
 % Personal data
 \name{\textmd{\textsc{吴胜桥}}}{}
 \phone[mobile]{+86~159~8583~0350}
-\email{Blind-Guess-Senior@outlook.com}
-\homepage{blind-guess-senior.github.io}
+\email{Blind-Guess-Senior@blind-guess-senior.cc}
+\homepage{www.blind-guess-senior.cc}
 \social[github]{Blind-Guess-Senior}
