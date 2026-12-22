@@ -3,11 +3,14 @@
 
 \input{common/style}
 
-% Clean link style (no blue tails/borders) and balanced 1-page rhythm
+% Clean link style (no blue tails/borders) and clear visual hierarchy
 \hypersetup{colorlinks=false,pdfborder={0 0 0}}
-\geometry{hmargin=0.44in,top=13pt,bottom=13pt}
-\linespread{1.06}
-\setlist[itemize]{nosep,topsep=1.5pt,itemsep=1pt}
+\definecolor{bodygray}{RGB}{56,56,56}
+\geometry{hmargin=0.44in,top=11pt,bottom=11pt}
+\linespread{1.04}
+\setlist[itemize]{nosep,topsep=1.5pt,itemsep=0.8pt,before=\color{bodygray}}
+\ExpandArgs{c}\patchcmd{section code}{\addvspace{0.8ex}}{\addvspace{1.5ex}}{}{}
+\ExpandArgs{c}\patchcmd{section code}{\addvspace{0.2ex}}{\addvspace{0.35ex}}{}{}
 
 \begin{document}
 \makecvtitle
@@ -75,6 +78,6 @@
 \cvitem{2022.10}{\textbf{CCF CSP-S 第二轮} \cvtag{二等奖} \cvsub{| CCF 非专业级软件能力认证提高组}}
 
 \section{个人情况}
-热衷于游戏客户端开发、核心玩法与战斗系统架构。对技术保有强烈好奇心，热爱钻研操作系统、编译原理等底层机制，习惯从问题本质出发设计清晰、可扩展的系统方案。多次在 GameJam 及参展项目中担任主程，擅长与策划、美术等伙伴协作将复杂玩法稳定落地，并构建通用框架与编辑器工具提升团队迭代效率。
+{\color{bodygray}热衷于游戏客户端开发、核心玩法与战斗系统架构。对技术保有强烈好奇心，热爱钻研操作系统、编译原理等底层机制，习惯从问题本质出发设计清晰、可扩展的系统方案。多次在 GameJam 及参展项目中担任主程，擅长与策划、美术等伙伴协作将复杂玩法稳定落地，并构建通用框架与编辑器工具提升团队迭代效率。}
 
 \end{document}
