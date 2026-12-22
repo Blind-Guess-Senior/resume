@@ -5,8 +5,8 @@
 
 % Clean link style (no blue tails/borders) and balanced 1-page rhythm
 \hypersetup{colorlinks=false,pdfborder={0 0 0}}
-\geometry{hmargin=0.45in,top=13pt,bottom=13pt}
-\linespread{1.05}
+\geometry{hmargin=0.44in,top=13pt,bottom=13pt}
+\linespread{1.06}
 \setlist[itemize]{nosep,topsep=1.5pt,itemsep=1pt}
 
 \begin{document}
@@ -17,18 +17,16 @@
 
 \section{项目经历}
 
-\cventry{2026.10 -- 至今}{\cvsub{2026 聚光灯 GameJam 参赛作品 | 2026 星图游戏嘉年华参展游戏}}{\href{https://github.com/BlackZHJ/Quququ}{Quququ} \cvtag{团队项目}}{Unity, C\#}{}{
-  主程、项目统筹
+\cventry{2026.10 -- 至今}{\cvsub{2026 聚光灯 GameJam 参赛作品 | 2026 星图游戏嘉年华参展游戏}}{\href{https://github.com/BlackZHJ/Quququ}{Quququ} \cvtag{团队项目 | 主程、项目统筹}}{Unity, C\#}{}{
   \begin{itemize}
-    \item 设计 AMP\&PHI 模块化角色架构，通过阶段钩子划分动作生命周期、独立结算单元演算数值，解耦表现与战斗逻辑，支持重放结算、跨插件特效复制等复杂组合。
-    \item 实现角色组装器支持运行时动态装配技能与插件；制定接口与数据结构规范，统筹程序进度完成核心战斗流程。
+    \item 设计并实现 AMP\&PHI 模块化角色架构，通过阶段钩子划分动作生命周期、独立结算单元演算数值，解耦表现与战斗逻辑，支持重放结算逻辑、跨插件特效复制等高复杂度组合。
+    \item 实现角色组装器支持运行时动态装配技能与插件，复用底层战斗框架；制定模块接口与数据结构规范，统筹进度完成核心战斗联调。
   \end{itemize}}
 \vspace{0.25em}
 
-\cventry{2026.07}{\cvsub{2026 ChinaJoy AGS 学院游戏展区参展游戏 | 以“拍键盘”为核心输入的 2D 节奏游戏}}{\href{https://github.com/Blind-Guess-Senior/KBre}{KBre} \cvtag{团队项目}}{Unity, C\#}{}{
-  主程
+\cventry{2026.07}{\cvsub{2026 ChinaJoy AGS 学院游戏展区参展游戏 | 以“拍键盘”为核心输入的 2D 节奏游戏}}{\href{https://github.com/Blind-Guess-Senior/KBre}{KBre} \cvtag{团队项目 | 主程}}{Unity, C\#}{}{
   \begin{itemize}
-    \item 针对拍击、滑动、连续拍击等多按键复合输入设计模式识别状态机；结合音频节拍时间戳实现带容差窗口的输入缓冲队列与节拍判定。
+    \item 针对拍击、滑动、连续拍击等多按键时序复合输入设计模式识别状态机；结合音频时间戳实现带容差窗口的输入缓冲与节拍判定。
     \item 搭建事件驱动架构，解耦音频节拍、输入识别、角色行为与敌人状态机，保障操作响应性与节奏手感。
   \end{itemize}}
 \vspace{0.25em}
@@ -36,22 +34,22 @@
 \cventry{2026.03 -- 2026.08}{\cvsub{Unity 对话脚本编译器与运行时系统}}{\href{https://github.com/Blind-Guess-Senior/ArtifactDialoguer}{Artifact Dialoguer} \cvtag{个人项目}}{C\#, .NET, Unity}{}{
   \begin{itemize}
     \item 设计基于上下文无关文法的对话脚本语法，手写词法分析器与 LL(1) 递归下降语法分析器生成抽象语法树。
-    \item 将语法树预编译为 ScriptableObject 资产并配套 Unity Editor 批量编译与原位更新工具，运行时直接驱动对话、分支与变量，消除解析开销。
+    \item 将语法树预编译为 ScriptableObject 资产并配套 Unity Editor 批量编译与原位更新工具以保留资产引用；运行时直接驱动分支、变量与进度状态，消除脚本文本解析开销。
   \end{itemize}}
 \vspace{0.25em}
 
 \cventry{2026.02 -- 2026.08}{\cvsub{Unity 通用基础设施与编辑器工具库}}{\href{https://github.com/Blind-Guess-Senior/Unity-Utils}{Artifact Unity Utils} \cvtag{个人项目}}{C\#, .NET, Unity}{}{
   \begin{itemize}
-    \item 实现多通道强类型事件总线与分桶定时调度队列，支持快照安全派发、线程安全缓冲及帧/时间多时钟源延迟调度，通过 Expression Tree 编译缓存委托消除高频泛型反射开销。
-    \item 实现特性反射缓存的 DI 框架与 ScriptableObject 泛型资产注册表，配套 Unity Editor 资产自动扫描同步与编译宏裁剪工具。
-    \item 实现带反向索引的泛型四叉树，支持 O(1) 节点定位移除与大范围 2D 动态空间检索。
+    \item 实现启动期反射注册的多通道强类型事件总线、线程安全缓冲队列与分桶定时队列，支持快照安全派发与帧/时间多时钟源可取消延迟调度，以 Expression Tree 编译缓存委托消除高频泛型反射开销。
+    \item 实现特性反射缓存的服务定位与依赖注入框架、ScriptableObject 泛型资产注册表，配套 Editor 自动扫描同步与编译宏裁剪。
+    \item 实现带反向索引的泛型四叉树，降低动态物体跨边界分裂迁移开销，支持 O(1) 节点定位移除与大范围 2D 空间快速检索。
   \end{itemize}}
 \vspace{0.25em}
 
 \cventry{2025.02 -- 2025.06}{\cvsub{面向 80x86 架构的操作系统内核}}{PintOS \cvtag{课程项目}}{C, x86 Assembly}{}{
   \begin{itemize}
-    \item 实现多级反馈队列、嵌套优先级捐赠与信号量/锁/条件变量等同步原语；实现系统调用分发与指针边界校验，建立内核态/用户态地址隔离。
-    \item 设计补充页表与帧表，实现按需分页、页面置换与内存映射文件，完善多级目录、块缓存文件系统及用户态 Shell。
+    \item 实现多级反馈队列与嵌套优先级捐赠解决优先级反转，完成信号量、锁与条件变量等内核同步原语；实现系统调用分发与用户指针边界校验，建立内核态/用户态地址隔离。
+    \item 设计补充页表与帧表，实现按需分页、缺页异常处理、页面置换与内存映射文件，完善支持多级目录与块缓存的文件系统及用户态 Shell。
   \end{itemize}}
 \vspace{0.25em}
 
@@ -59,9 +57,9 @@
 \cventry{2026.05 -- 至今}{\cvsub{后端开发}}{影眸科技 \cvtag{实习}}{\textit{上海}}{}{
   TypeScript, Node.js, PostgreSQL, Redis, ClickHouse
   \begin{itemize}
-    \item 重构多平台海外广告事件回传系统，抽象统一适配接口接入 Spotify、afb 等渠道，实现点击记录、转化归因及多渠道消耗数据同步。
-    \item 参与 Stripe 支付与订阅后端开发，负责套餐变更下的提前续期调度、旧计划释放与失败状态恢复，设计可重试异常补偿流程。
-    \item 接入税务系统，处理订单应缴税额的计算、提报及税额对商品价格的影响。
+    \item 重构多平台海外广告事件回传系统，抽象统一接口封装各平台参数格式与归因规则，接入 Spotify、afb 等渠道实现点击记录与转化归因，并参与多渠道消耗数据同步。
+    \item 参与 Stripe 支付与订阅后端开发，负责套餐变更提前续期调度、旧计划释放、新计划创建与失败恢复，设计可重试异常补偿。
+    \item 接入税务系统，处理订单应缴税额的计算和提报，并在适当时候处理税额对商品价格的影响。
   \end{itemize}}
 
 \section{专业技能}
